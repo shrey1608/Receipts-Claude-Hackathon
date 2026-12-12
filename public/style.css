@@ -1,25 +1,25 @@
 @font-face {
   font-family: Inter;
-  src: url(/sans.woff2) format("woff2");
+  src: url(./sans.woff2) format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: News;
-  src: url(/serif.woff2) format("woff2");
+  src: url(./serif.woff2) format("woff2");
   font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
   font-family: News;
-  src: url(/italic.woff2) format("woff2");
+  src: url(./italic.woff2) format("woff2");
   font-weight: 200 800;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: Plex;
-  src: url(/mono.woff2) format("woff2");
+  src: url(./mono.woff2) format("woff2");
   font-weight: 500;
   font-display: swap;
 }
@@ -1792,7 +1792,7 @@ header {
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: url(/coast.webp) center bottom / 100% 100% no-repeat;
+  background: url(./coast.webp) center bottom / 100% 100% no-repeat;
 }
 .welcome {
   position: relative;
@@ -2676,7 +2676,7 @@ dialog .kicker {
     position: absolute;
     inset: 0;
     content: "";
-    background: url(/coast.webp) 47% 10% / auto 200% no-repeat;
+    background: url(./coast.webp) 47% 10% / auto 200% no-repeat;
     z-index: -3;
     opacity: 0.35;
   }

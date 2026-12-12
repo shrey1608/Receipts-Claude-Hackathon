@@ -19,3 +19,9 @@ coverage/
 /Receipts-kit.zip
 /output/
 /Receipts-demo.mp4
+
+# Vercel project metadata
+.vercel/
+
+# Static Pages build
+/dist/

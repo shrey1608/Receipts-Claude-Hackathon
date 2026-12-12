@@ -185,6 +185,16 @@ export function quickAnswer(data, id, query) {
       citation("board", a.page, id + ". DELETED"),
     );
   if (id === "34") {
+    if (/\b(detours?|road closures?|closed roads?)\b/.test(q) && /silverado|017[457]/.test(q)) {
+      return {
+        ...make(
+          "The county lists three possible bridge replacements along Silverado Canyon Road. Item 34 covers management and inspection services. The packet gives no road closure dates or detour plans for those bridges.",
+          citation("34-8", 1, "Silverado Canyon Road Bridge"),
+          ref(3, "individual task orders"),
+        ),
+        follow: "If a detour is needed, how far in advance will families hear about it?",
+      };
+    }
     const bridge = /\b017[457]\b/.exec(q)?.[0];
     const p =
       (bridge && data.projects.find((p) => p.name.includes(bridge))) ||

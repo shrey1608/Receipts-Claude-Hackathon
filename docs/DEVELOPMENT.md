@@ -4,6 +4,12 @@
 
 The app uses browser JavaScript, CSS and a Node.js HTTP server. It has no runtime package dependencies. Use Node.js 22.13 or later. The only npm development dependency is Playwright Core.
 
+## Hosting
+
+[The public app](https://shrey1608.github.io/Receipts-Claude-Hackathon/app/) runs entirely in the browser. The Pages workflow runs the tests, then `npm run build:pages` copies the presentation and the app into `dist/`. The presentation keeps the site root. The app under `app/` uses the saved packet and supports manual Claude imports. It never asks for a key or calls an API.
+
+For a Vercel deployment, use this repository as the project root. `vercel.json` serves `public/` and the two functions in `api/`. Each investigation uses only keys explicitly supplied by the visitor for that request. The functions ignore server credentials and disable the local Claude Code integration. Keep private keys out of the deployment.
+
 ## Local server
 
 Run `npm start` from the repository root and open [127.0.0.1:4174](http://127.0.0.1:4174). Set the process variable `PORT` to change the port. Restart after editing static files because the server loads them into memory on startup.
@@ -86,3 +92,7 @@ git diff --stat
 [fetch.py](../tools/fetch.py) downloads the county index, selected staff reports, Item 34 attachments and final agenda. [ingest.py](../tools/ingest.py) extracts text by page, stores hashes and checks that contract IDs and totals agree. Neighborhood labels and approximate coordinates are curated separately.
 
 The browser assets are already included. To refresh them, see the package names in [fonts.cjs](../tools/fonts.cjs) and install the optional font, icon and geographic data packages before running `node tools/fonts.cjs`. Check [the license notices](../public/licenses.txt) after updating assets.
+
+### Browser-only smoke test
+
+Run `npm run build:pages`, then `python3 -m http.server 43980 --bind 127.0.0.1 --directory dist`. With Chrome and the development dependency installed, run `node test/pages.mjs` in another terminal. The test exercises the public app at desktop and phone widths and checks that no API requests are made.

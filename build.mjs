@@ -8,10 +8,13 @@ const encoded = gzipSync(JSON.stringify(payload), { level: 9 }).toString("base64
 
 // Inline the shared model and research client. Leave Node built-ins as imports.
 const model = read("public/model.js");
-const research = read("investigate.mjs").replace(
-  /^import\s*\{[^}]*\}\s*from\s*["']\.\/public\/model\.js["'];?/m,
-  () => model,
+const packet = read("public/packet.js").replace(
+  /^import\s*\{[^}]*\}\s*from\s*["']\.\/model\.js["'];?/m,
+  "",
 );
+const research = read("investigate.mjs")
+  .replace(/^import\s*\{[^}]*\}\s*from\s*["']\.\/public\/packet\.js["'];?/m, () => packet)
+  .replace(/^import\s*\{[^}]*\}\s*from\s*["']\.\/public\/model\.js["'];?/m, () => model);
 const unpack = `
 import { gunzipSync } from "node:zlib";
 const packed = gunzipSync(Buffer.from("${encoded}", "base64"));

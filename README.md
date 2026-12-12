@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://shrey1608.github.io/Receipts-Claude-Hackathon/app/">Open Receipts</a></strong> ·
   <strong><a href="https://shrey1608.github.io/Receipts-Claude-Hackathon/">▶ Watch the final presentation (2 min)</a></strong> ·
   <a href="docs/demo/item-34.pdf">Two-page brief</a> ·
   <a href="#run-locally">Run locally</a> ·
@@ -20,6 +21,8 @@
 **What would a $14.4 million contract increase mean for the bridge you cross every morning?** Receipts helps Orange County residents follow a proposal from a familiar place to the exact line in a public record. If the record leaves a question open, you can draft a comment for the Board of Supervisors.
 
 Built for the Claude Hackathon, this independent prototype covers **one meeting** on December 15, 2026. It uses a December 12 snapshot of **56 agenda entries, 22 PDFs and 77 pages**. Item 34 is the detailed investigation. The snapshot contains no final vote results.
+
+[Try the public app](https://shrey1608.github.io/Receipts-Claude-Hackathon/app/) to explore the packet, check estimates and draft comments without signing in. The public edition processes questions in your browser and can check quotes in a manually imported Claude response. Run the app locally to connect Claude and Tavily directly.
 
 ## Run locally
 
@@ -72,7 +75,7 @@ Try **Coyote Creek → Ask about this**. The saved guide explains what the $6 mi
 
 Every quote has to match the text for its source ID. If a quote fails, Receipts falls back to the local records. Matching the words does not establish that the interpretation is correct. Open the cited page to read the context.
 
-To enable live research, open **Research settings** and enter your own keys for the tab, or configure [a local `.env` file](docs/DEVELOPMENT.md#research-settings). Live requests can use provider credits. Keep personal information out of questions. Research does not update the saved meeting snapshot.
+To enable live research in the local app, open **Research settings** and enter your own keys for the tab, or configure [a local `.env` file](docs/DEVELOPMENT.md#research-settings). Live requests can use provider credits. Keep personal information out of questions. Research does not update the saved meeting snapshot.
 
 ## Build and verify
 

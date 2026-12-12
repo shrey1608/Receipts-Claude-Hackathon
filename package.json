@@ -8,6 +8,7 @@
     "start": "node server.mjs",
     "test": "node --test test/*.test.mjs",
     "build": "node build.mjs",
+    "build:pages": "node tools/build-pages.mjs",
     "test:ui": "node test/browser.mjs"
   },
   "engines": {

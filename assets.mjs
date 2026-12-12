@@ -7,6 +7,7 @@ const files = [
   "app.js",
   "map.js",
   "model.js",
+  "packet.js",
   "places.js",
   "logo.svg",
   "icons.svg",

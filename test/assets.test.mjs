@@ -13,10 +13,11 @@ test("the server and portable build include every indexed PDF and local page dep
   const html = assets.get("/index.html").toString();
   const css = assets.get("/style.css").toString();
   const paths = [
-    ...Array.from(html.matchAll(/(?:src|href)="(\/[^"]+)"/g), (match) => match[1]),
-    ...Array.from(css.matchAll(/url\(["']?(\/[^"')]+)["']?\)/g), (match) => match[1]),
+    ...Array.from(html.matchAll(/(?:src|href)="\.?(\/[^"]+)"/g), (match) => match[1]),
+    ...Array.from(css.matchAll(/url\(["']?\.?(\/[^"')]+)["']?\)/g), (match) => match[1]),
     "/places.js",
     "/model.js",
+    "/packet.js",
     "/map.js",
     "/icons.svg",
     "/geography.json",

@@ -16,6 +16,8 @@ import {
   parseReply,
 } from "./model.js";
 import { projectMap } from "./map.js";
+import { investigateSaved } from "./packet.js";
+const staticEdition = document.documentElement.hasAttribute("data-static");
 const $ = (s) => document.querySelector(s);
 const x = (s) =>
   String(s ?? "").replace(
@@ -23,10 +25,10 @@ const x = (s) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 const icon = (name, size = 18) =>
-  `<svg width="${size}" height="${size}" class="icon" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`;
+  `<svg width="${size}" height="${size}" class="icon" aria-hidden="true"><use href="./icons.svg#${name}"/></svg>`;
 document.querySelectorAll("[data-icon]").forEach((e) => (e.outerHTML = icon(e.dataset.icon)));
 const [data, geo] = await Promise.all(
-  ["records", "geography"].map((n) => fetch("/" + n + ".json").then((r) => r.json())),
+  ["records", "geography"].map((n) => fetch("./" + n + ".json").then((r) => r.json())),
 );
 const { projects, contractors, items, docs } = data,
   T = calculate(data),
@@ -537,7 +539,7 @@ function paper(doc, page = 1, needle = "", keep = false) {
   const d = docs[doc];
   if (!d) return;
   page = Math.min(d.pages.length, Math.max(1, Number(page) || 1));
-  const href = "/papers/" + doc + ".pdf#page=" + page;
+  const href = "./papers/" + doc + ".pdf#page=" + page;
   show(
     recordName(doc),
     "Source record / Orange County",
@@ -596,7 +598,7 @@ function agenda(savedOnly = false) {
     savedOnly ? "Saved items" : "Board agenda",
     "Orange County / Dec 15, 2026",
     `<p>Tuesday, December 15 · 9:30 AM PT<br>400 W. Civic Center Drive, Santa Ana</p>
- <div class="refs">${proof("board", 1, "BOARD HEARING ROOM", "Meeting packet")}${link(data.meeting, "County index")}<a class="link" href="/meeting.ics" download="OC-Board-Dec-15.ics">${icon("calendar-plus", 15)} Save meeting</a></div>
+ <div class="refs">${proof("board", 1, "BOARD HEARING ROOM", "Meeting packet")}${link(data.meeting, "County index")}<a class="link" href="./meeting.ics" download="OC-Board-Dec-15.ics">${icon("calendar-plus", 15)} Save meeting</a></div>
  <label class="field find">${icon("search")}<input id="agendaFilter" placeholder="Filter agenda items" aria-label="Filter agenda items"></label>
  ${
    savedOnly
@@ -740,7 +742,7 @@ function draft(id, project = "", follow = "", place = "", focus = "") {
  <div class="between"><small id="wordcount"></small><small>Stays on this device</small></div>
  <div class="actions">${btn("copy", icon("copy", 16) + "Copy comment", "btn dark")}<a class="btn outline" id="email">${icon("mail", 16)}Open email draft</a></div>
  <p class="caption">Send before 9:30 AM PT on Dec 15 for inclusion in the record. Receipts never sends email.</p>
- <div class="refs">${proof("board", 2, "comments@cob.oc.gov", "Participation rules")}${link("https://board.oc.gov/meetings-agendas", "Speaker portal information")}<a class="link" href="/meeting.ics" download="OC-Board-Dec-15.ics">${icon("calendar-plus", 15)} Save meeting</a></div>`,
+ <div class="refs">${proof("board", 2, "comments@cob.oc.gov", "Participation rules")}${link("https://board.oc.gov/meetings-agendas", "Speaker portal information")}<a class="link" href="./meeting.ics" download="OC-Board-Dec-15.ics">${icon("calendar-plus", 15)} Save meeting</a></div>`,
     "wide",
   );
   if (place && places.find((p) => p.slug === place)?.ids.length > 1) {
@@ -787,14 +789,31 @@ function renderDraftChange() {
   else toast("Draft edits preserved. Choose Rebuild to apply new choices.");
 }
 async function getStatus() {
+  if (staticEdition) return { staticEdition: true };
   try {
-    return await (await fetch("/api/status")).json();
+    const response = await fetch("/api/status");
+    if (!response.ok) throw Error("Settings unavailable");
+    return await response.json();
   } catch {
-    return { offline: true };
+    return { offline: true, hosted: !["localhost", "127.0.0.1"].includes(location.hostname) };
   }
 }
 async function settings() {
+  if (staticEdition) {
+    show("Research settings", "Saved guide", `
+      <p>This public edition searches 22 county documents in your browser. You can explore the records without an account or API key.</p>
+      <p>For a custom question, select <strong>Investigate</strong> and then <strong>Use Claude in browser</strong>. Paste the reply back here to check its quotes.</p>
+      <p>For automatic Claude and Tavily searches, ${link("https://github.com/shrey1608/Receipts-Claude-Hackathon#run-locally", "run Receipts locally")}.</p>
+    `);
+    return;
+  }
   const cfg = await getStatus();
+  const cliOption = cfg.hosted
+    ? ""
+    : `<label class="box"><input type="checkbox" id="cli" ${keys.cli || cfg.cli ? "checked" : ""}>Use my signed-in Claude Code CLI when there’s no Anthropic key</label>`;
+  const keyNotice = cfg.hosted
+    ? "The saved guide works without keys. If you add your own, this tab keeps them in memory until reload. Investigate sends them through the Receipts server on Vercel to the respective providers."
+    : "Keys entered here stay in this tab’s memory and travel through the local server to the respective provider. Reloading clears them. Keys in .env remain on the server. CLI use requires a local sign-in.";
   const input = (k, name) =>
     `<label>${name}<input type="password" autocomplete="off" placeholder="${keys[k] ? "Key in memory" : cfg[k] ? "Key loaded on server" : "Enter for this tab only"}" id="${k}Key"></label>`;
   show(
@@ -803,9 +822,9 @@ async function settings() {
     `
  <p>Tavily searches public agency sites and reads source documents. Claude compares them with the saved meeting packet. A live check uses your connected provider credits.</p>
  ${input("tavily", "Tavily API key")}${input("anthropic", "Anthropic API key")}
- <label class="box"><input type="checkbox" id="cli" ${keys.cli || cfg.cli ? "checked" : ""}>Use my signed-in Claude Code CLI when there’s no Anthropic key</label>
+ ${cliOption}
  <div class="actions">${btn("connect", "Apply settings", "btn dark")}${btn("forget", "Clear tab keys", "btn outline")}</div>
- <p class="caption">Keys entered here stay in this tab’s memory and travel through the local server to the respective provider. Reloading clears them. Keys in .env remain on the server. CLI use requires a local sign-in.</p>`,
+ <p class="caption">${keyNotice}</p>`,
   );
 }
 function liveSources(live) {
@@ -906,7 +925,7 @@ function ask(id = "34", question = "") {
  <div class="between"><span id="statusText" class="fine">Checking connections…</span><button class="btn dark compact" id="run">${icon("sparkles", 17)}Investigate</button></div></form>
  <div id="progress" role="status"></div><div id="response"></div>
  <div class="suggestions"><span class="kicker">Try a question</span>${options.map((v) => btn("question", x(v) + icon("arrow-up-right", 16), "askLine", `data-q="${x(v)}"`)).join("")}</div>
- <p class="caption">Your question goes to connected services. Leave out personal details. ${btn("settings", "Research settings", "link")}</p>`,
+ <p class="caption">${staticEdition ? "Your question stays in this browser unless you choose to share it." : "Investigate sends your question to the Receipts server and any connected services. Leave out personal details."} ${btn("settings", "Research settings", "link")}</p>`,
     "wide",
   );
   const status = $("#statusText");
@@ -952,6 +971,13 @@ async function run() {
   paint("Opening the public records…");
   previewAnswer();
   try {
+    if (staticEdition) {
+      const result = investigateSaved(data, id, q);
+      answers[id] = { q, r: result };
+      response.innerHTML = answerView(result, id);
+      paint("");
+      return;
+    }
     const res = await fetch("/api/investigate", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -997,10 +1023,10 @@ function about() {
   show(
     "How Receipts works",
     "Independent civic project",
-    `<p>This local edition covers the Orange County Board of Supervisors meeting scheduled for December 15, 2026. The records were retrieved December 12. The meeting date and agenda can change. Check the county site for the final vote.</p>
+    `<p>This edition covers the Orange County Board of Supervisors meeting scheduled for December 15, 2026. The records were retrieved December 12. The meeting date and agenda can change. Check the county site for the final vote.</p>
  <h3>What the numbers mean</h3><p>We extracted the amounts in amendments A–F and cross-checked all six contract identifiers against the staff report. We added the 12 estimates in Attachment H separately. The map uses approximate area markers and US Atlas county boundaries. “Las Patrones” follows the attachment’s spelling.</p>
- <h3>Source coverage</h3><p>We check the index against the final agenda for deleted items and revised titles. The local guide includes 56 listed items, 13 staff reports, and the eight attachments for Item 34. Other agenda items link to the county for additional files. Saved answers use local rules. Live checks use Tavily and, if connected, Claude. The app checks that the excerpts match the supplied text. Interpretation can still be wrong.</p>
- <div class="refs">${link(data.meeting, "County agenda")}${link("https://github.com/topojson/us-atlas", "Map data")}${link("/licenses.txt", "Asset licenses")}</div>`,
+ <h3>Source coverage</h3><p>We check the index against the final agenda for deleted items and revised titles. The local guide includes 56 listed items, 13 staff reports, and the eight attachments for Item 34. Other agenda items link to the county for additional files. Saved answers use local rules. ${staticEdition ? "This public edition lets you import answers from Claude for citation checking." : "Live checks use Tavily and, if connected, Claude."} The app checks that the excerpts match the supplied text. Interpretation can still be wrong.</p>
+ <div class="refs">${link(data.meeting, "County agenda")}${link("https://github.com/topojson/us-atlas", "Map data")}${link("./licenses.txt", "Asset licenses")}</div>`,
   );
 }
 function brief() {
@@ -1283,7 +1309,7 @@ document.addEventListener("click", async (e) => {
       keys = {
         tavily: $("#tavilyKey").value.trim() || keys.tavily,
         anthropic: $("#anthropicKey").value.trim() || keys.anthropic,
-        cli: $("#cli").checked,
+        cli: $("#cli")?.checked ?? false,
       };
       back();
       if ($("#statusText")) $("#statusText").textContent = "Settings updated";

@@ -14,7 +14,8 @@ import {
   verify,
   parseReply,
 } from "../public/model.js";
-import { investigate, sourcePages, tavily } from "../investigate.mjs";
+import { investigateSaved, sourcePages } from "../public/packet.js";
+import { investigate, tavily } from "../investigate.mjs";
 const data = JSON.parse(readFileSync("public/records.json"));
 const { docs, items, projects, contractors } = data;
 const item = items.find((a) => a.id === "34");
@@ -259,4 +260,18 @@ test("manual handoff verifies against actual source IDs, no credentials included
   assert.equal(parseReply(JSON.stringify(example), pages).refs[0].doc, source.doc);
   example.proof[0].quote = "This was paid in full in advance";
   assert.throws(() => parseReply(JSON.stringify(example), pages));
+});
+
+test("the public guide answers the presentation question and supports manual citation checks", () => {
+  const answer = investigateSaved(
+    data,
+    "34",
+    "I drive my daughter to school on Silverado Canyon Road. Does Item 34 say if we’ll need a detour?",
+  );
+  assert.match(answer.text, /detour/);
+  for (const ref of answer.refs) has(docs[ref.doc].pages[ref.page - 1], ref.needle);
+  assert.match(answer.handoff.prompt, /Silverado Canyon/);
+  assert.ok(answer.handoff.pages.some((page) => page.doc === "34-8"));
+  assert.equal(investigateSaved(data, "29", "What changed?").handoff, undefined);
+  assert.ok(investigateSaved(data, "34", "Unusual question").refs.length > 0);
 });
