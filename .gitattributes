@@ -1,0 +1,12 @@
+* text=auto
+*.ics text eol=crlf
+*.pdf binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+public/records.json linguist-generated=true
+public/geography.json linguist-generated=true
+public/icons.svg linguist-generated=true
+tools/meeting.html linguist-vendored=true

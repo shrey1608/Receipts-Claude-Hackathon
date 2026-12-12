@@ -1,0 +1,19 @@
+{
+  "name": "receipts-oc",
+  "description": "Orange County public spending, with the supporting records",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs",
+    "test:ui": "node test/browser.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

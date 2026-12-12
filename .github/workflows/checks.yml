@@ -1,0 +1,36 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.1'
+      - name: Verify records, search and citations
+        run: npm test
+      - name: Build the portable server
+        run: npm run build
+      - name: Check that the bundle works on its own
+        run: |
+          cp Receipts.mjs "$RUNNER_TEMP/"
+          node "$RUNNER_TEMP/Receipts.mjs" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --silent --show-error --fail --retry 5 --retry-connrefused \
+            http://127.0.0.1:4174/ -o "$RUNNER_TEMP/home.html"
+          cmp public/index.html "$RUNNER_TEMP/home.html"
+          curl --silent --show-error --fail http://127.0.0.1:4174/papers/34-8.pdf \
+            -o "$RUNNER_TEMP/projects.pdf"
+          cmp public/papers/34-8.pdf "$RUNNER_TEMP/projects.pdf"

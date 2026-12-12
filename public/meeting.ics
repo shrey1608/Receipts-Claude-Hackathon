@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Receipts//Orange County Agenda//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:19dd7b1f-363d-4652-ac81-c902490aea63@receipts.local
+DTSTAMP:20261212T180000Z
+DTSTART:20261215T173000Z
+SUMMARY:Orange County Board of Supervisors meeting
+LOCATION:400 W. Civic Center Drive\, Santa Ana\, CA
+DESCRIPTION:Check the current county agenda before attending.
+URL:https://ocagendaext.oc.gov/MeetingItem/
+ 19dd7b1f-363d-4652-ac81-c902490aea63
+END:VEVENT
+END:VCALENDAR

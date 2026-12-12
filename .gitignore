@@ -1,0 +1,21 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies, caches and local output
+node_modules/
+.DS_Store
+*.log
+tools/cache/
+test-output/
+__pycache__/
+.ruff_cache/
+.venv/
+coverage/
+
+# Rebuild with npm run build. Keep presentation exports out of the source tree.
+/Receipts.mjs
+/Receipts-kit.zip
+/output/
+/Receipts-demo.mp4
