@@ -8,7 +8,6 @@
 
 <p align="center">
   <strong><a href="https://shrey1608.github.io/Receipts-Claude-Hackathon/">▶ Watch the final presentation (2 min)</a></strong> ·
-  <a href="https://raw.githubusercontent.com/shrey1608/Receipts-Claude-Hackathon/main/docs/demo/receipts.mp4">44-second demo</a> ·
   <a href="docs/demo/item-34.pdf">Two-page brief</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/DEVELOPMENT.md">Developer guide</a>
