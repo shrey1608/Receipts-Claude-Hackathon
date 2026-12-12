@@ -1,6 +1,6 @@
 # Receipts · 75-second walkthrough
 
-[Home](README.md) · [Captioned demo](docs/demo/receipts.mp4) · [Two-page brief](docs/demo/item-34.pdf)
+[Home](README.md) · [Two-minute final presentation](https://shrey1608.github.io/Receipts-Claude-Hackathon/) · [Short demo](docs/demo/receipts.mp4) · [Two-page brief](docs/demo/item-34.pdf)
 
 **What does a county vote mean for the bridge I drive over every day?**
 

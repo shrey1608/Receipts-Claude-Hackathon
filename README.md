@@ -7,13 +7,16 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://shrey1608.github.io/Receipts-Claude-Hackathon/">▶ Watch the final presentation (2 min)</a></strong> ·
   <a href="https://raw.githubusercontent.com/shrey1608/Receipts-Claude-Hackathon/main/docs/demo/receipts.mp4">44-second demo</a> ·
   <a href="docs/demo/item-34.pdf">Two-page brief</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/DEVELOPMENT.md">Developer guide</a>
 </p>
 
-![Receipts home page with a neighborhood search over an illustration of the Orange County coast](docs/images/home.jpg)
+[![Watch the two-minute Receipts presentation about a family’s drive to school](docs/demo/Receipts-Finals-cover.jpg)](https://shrey1608.github.io/Receipts-Claude-Hackathon/)
+
+<p align="center"><a href="docs/demo/transcript.txt">Read the transcript</a> · <a href="https://shrey1608.github.io/Receipts-Claude-Hackathon/demo/Receipts-Finals.mp4">Open the 1080p video</a></p>
 
 **What would a $14.4 million contract increase mean for the bridge you cross every morning?** Receipts helps Orange County residents follow a proposal from a familiar place to the exact line in a public record. If the record leaves a question open, you can draft a comment for the Board of Supervisors.
 
@@ -30,6 +33,8 @@ npm start
 ```
 
 Open [127.0.0.1:4174](http://127.0.0.1:4174) and select **Silverado Canyon**. The app serves the records, fonts and map from your computer.
+
+![Receipts home page with a neighborhood search over an illustration of the Orange County coast](docs/images/home.jpg)
 
 ## Follow a bridge estimate
 
